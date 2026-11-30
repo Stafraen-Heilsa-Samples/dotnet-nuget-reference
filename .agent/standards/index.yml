@@ -1,0 +1,33 @@
+architecture:
+  project-structure:
+    description: Solution layout, folder organization, naming conventions, namespace rules
+
+database:
+  resilient-data-access:
+    description: Resilient extension method patterns for libraries that provide data access utilities
+
+ci-cd:
+  github-actions:
+    description: Single workflow file, shared actions for build-test-package, nuget-push
+
+code-quality:
+  analyzers:
+    description: StyleCop, SonarAnalyzer, TreatWarningsAsErrors, XML documentation
+
+dependency-injection:
+  registration-extensions:
+    description: Add* and optional Use* extension methods, TryAdd* pattern, ExcludeFromCodeCoverage
+
+packaging:
+  multi-targeting:
+    description: net8.0/net9.0/net10.0 targeting, conditional dependencies, test project single-target
+  nuget-configuration:
+    description: Package metadata, version properties, GitHub Packages feed, dependency guidelines
+
+security:
+  security-rules:
+    description: No secrets in library code, parameter validation, minimal dependencies, extension method scope
+
+testing:
+  unit-tests:
+    description: xUnit, FluentAssertions, Moq, public API focus, single-target test project

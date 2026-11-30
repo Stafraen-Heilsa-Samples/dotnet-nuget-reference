@@ -1,0 +1,66 @@
+name: Build, test and package the Library.FastEndpoints package
+
+on:
+  push:
+  pull_request:
+    branches:
+      - main
+      - release/*
+  workflow_dispatch:
+
+env:
+  IMAGE_NAME: library.fastendpoints
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the source code
+        uses: actions/checkout@v7
+
+      - name: Test and publish solution
+        id: publish
+        uses: Stafraen-Heilsa/github-actions/.NET/actions/build-and-test-package@main
+        with:
+          sonar-organization: ${{ vars.SONAR_ORG }}
+          test-project-path: "UnitTests/UnitTests.csproj"
+          version-file-path: "Library.FastEndpoints/Library.FastEndpoints.csproj"
+          sonar-token: ${{ secrets.SONAR_TOKEN }}
+          sonar-project-key: "<sonar-project-key>"
+          sonar-exclusions: "UnitTests/**"
+          dotnet-version: '10.x'
+          sonar-disabled: true
+
+      - name: Publish nuget package
+        id: publish-tool
+        uses: Stafraen-Heilsa/github-actions/.NET/actions/publish-tool@main
+        with:
+          project-path: "Library.FastEndpoints/Library.FastEndpoints.csproj"
+
+      - name: Upload nuget artifact for next job
+        uses: actions/upload-artifact@v7
+        with:
+          name: .publishtool
+          path: ${{ steps.publish-tool.outputs.publish-path }}
+          include-hidden-files: true
+
+  package-repo:
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      packages: write
+      contents: read
+
+    steps:
+      - name: Download artifact from tool build job
+        uses: actions/download-artifact@v8
+        with:
+          name: .publishtool
+
+      - name: Push nuget package to Github
+        uses: Stafraen-Heilsa/github-actions/.NET/actions/nuget-push@main
+        with:
+          nuget-username: ${{ github.actor }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          packages-to-upload: "*.nupkg"

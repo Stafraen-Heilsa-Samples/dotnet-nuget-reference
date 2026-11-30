@@ -1,0 +1,93 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <AssemblyName>Directorate.Health.Library.FastEndpoints</AssemblyName>
+        <RootNamespace>Directorate.Health.Library.FastEndpoints</RootNamespace>
+    </PropertyGroup>
+
+    <!-- nuget package configuration -->
+    <PropertyGroup>
+        <PackageId>Directorate.Health.Library.FastEndpoints</PackageId>
+        <Authors>MRH</Authors>
+        <Company>Directorate of Health, Iceland</Company>
+
+        <Title>Library.FastEndpoints</Title>
+        <PackageDescription>Collection of conformance functions to ensure that the integration of the FastEndpoint library and its Swagger extensions is consistent between projects written for the Directorate.</PackageDescription>
+        <PackageTags>Library</PackageTags>
+        <PackageOutputPath>./nupkgs</PackageOutputPath>
+        <version>0.0.1</version>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <!--
+            The version information, note that this is updated by an external process automatically on builds
+        -->
+        <VersionPrefix>0.0.1</VersionPrefix>
+        <VersionSuffix>alpha</VersionSuffix>
+        <InformationalVersion>0.0.1</InformationalVersion>
+
+        <!-- Mark all projects as not tests, this is overwritten in UnitTest projects, this is to avoid issues with missing Nuget dll if
+            the framework attempts to load non  test projects in github actions-->
+        <IsTestProject>false</IsTestProject>
+
+        <!-- This part specifies the ruleset file name, used for both stylecop and sonarlint-->
+        <CodeAnalysisRuleSet>$(SolutionDir)global.ruleset</CodeAnalysisRuleSet>
+
+        <!-- All assemblies must produce a comments file -->
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="FastEndpoints" Version="8.3.0" />
+        <PackageReference Include="FastEndpoints.ClientGen.Kiota" Version="8.3.0" NoWarn="NU1608" />
+        <PackageReference Include="FastEndpoints.Swagger" Version="8.3.0" />
+    </ItemGroup>
+
+    <!-- This part adds StyleCop and other analyzsers as a reference in all projects + makes the
+     top-level stylecop.json and SonarLint.xml file be used by all projects. -->
+    <ItemGroup>
+        <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="10.0.404">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.OpenApi.Kiota.Builder" Version="1.38.0" NoWarn="NU1608" />
+        <PackageReference Include="Microsoft.Kiota.Abstractions" Version="2.2.0" />
+        <PackageReference Include="SonarAnalyzer.CSharp" Version="10.37.0.15768">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="StyleCop.Analyzers" Version="1.2.0-beta.556">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="StyleCop.CSharp.Async.Rules" Version="6.1.41">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <AdditionalFiles Include="$(SolutionDir)stylecop.json">
+            <Link>stylecop.json</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="$(SolutionDir)SonarLint.xml">
+            <Link>SonarLint.xml</Link>
+        </AdditionalFiles>
+    </ItemGroup>
+
+    <!--
+        WarningsAsErrors configuration
+
+        You can configure these to be more relaxed in Debug builds while developing, to avoid being a pain in the neck while editing code
+        (where you might want to be able to e.g. comment out code temporarily, sometimes breaking these rules). However,
+        since we build a full build using the Release configuration in CI for each pull request, none of these warnings
+        should be able to slip through into the 'main' branch. This aims to be a suitable compromise between conformity and convenience.
+      -->
+    <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    </PropertyGroup>
+
+    <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    </PropertyGroup>
+</Project>
