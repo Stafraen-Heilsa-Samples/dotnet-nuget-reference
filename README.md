@@ -5,6 +5,8 @@
 > template. It is illustrative only and must not be reused without review.
 >
 > Package versions in this repository are indicative. They show which packages are used, not which versions to pin. Projects delivered to Stafræn Heilsa must use versions that include the latest security patches and must keep them current, as described in the development handbook (Þróunarhandbók) and technology policy (Tæknistefna).
+>
+> **Package version format.** This library is versioned `YYYY.MM.DD.HHMM` (build date and time), written into `Directory.Build.props` by the shared `build-and-test-package` action; you never set it by hand. This is the documented exception to the handbook's CalVer `YYYY.0M.0D-breyta` (Þróunarhandbók 6. útg., Viðauki 7): NuGet treats any `-suffix` as a pre-release, so libraries use four numeric parts instead. Builds from branches other than `main` get `-<branch-name>` and are pre-releases for testing only. See `pipeline-reference` for the details.
 
 Nuget package that contains utility methods to standardise the way FastEndpoints is used in C# applications written for the Directorate.
 
